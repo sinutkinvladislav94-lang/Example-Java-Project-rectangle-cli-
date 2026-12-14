@@ -10,6 +10,10 @@ public class Rectangle {
 	
 	public Rectangle(double a, double b) {
 		
+		if (a < 0 || b < 0 ) {
+			throw new IllegalArgumentException("Отрицательные стороны, гениально");
+		}
+		
 		this.a = a;
 		this.b = b;
 	} 
@@ -34,15 +38,8 @@ public class Rectangle {
 	
 	
 	public double diagonal() {
-		return Math.sqrt(a*a + b * b);
+		return Math.sqrt(a * a + b * b);
 	}
 		
-
-	public Rectangle() {
-		
-		
-		
-		
-	}
 
 }

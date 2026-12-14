@@ -22,9 +22,15 @@ public class RectangleTest {
 		Rectangle rect = new Rectangle(3,4);
 		assertEquals(5.0,rect.diagonal(),"Диагональ должна быть 5");
 	}
+	@Test
+	public void testDesimalArea() {
+		Rectangle rect  = new Rectangle(3.5,2.2);
+		double actual = rect.area();
+		assertEquals(7.7,actual, 1e-9);
+	}
 
 	public RectangleTest() {
-		// TODO Auto-generated constructor stub
+		
 	}
 
 }
