@@ -1,6 +1,9 @@
 package ru.oivt.rectanglecli;
 import ru.oivt.rectanglecli.model.Rectangle;
 import ru.oivt.rectanglecli.model.Tryangle;
+import ru.oivt.rectanglecli.model.Qvadrat;
+
+
 import java.util.Locale;
 
 import java.util.Scanner;
@@ -23,7 +26,9 @@ public class App {
 	    	System.out.println("0. Выход");
 	    	
 	    	String choise = sc.nextLine();
+	    	
 	    	switch(choise) {
+	    	
 	    	
 	    	case "1":
 	    		
@@ -81,7 +86,6 @@ public class App {
 	    	continue;
 	    	
 	    	
-	    	
 	    	case "2":
 	    		while (true) {
 		    		System.out.println("Треугольник");
@@ -93,8 +97,8 @@ public class App {
 		    		System.out.println("4. Высота треугольника относительно стороны Б ");
 		    		System.out.println("5. Высота треугольника относительно стороны С ");
 		    		System.out.println("6. Возврат в основное меню");
-		    		String choise_Rect  = sc.nextLine();
-		    		switch(choise_Rect) {
+		    		String choise_Tryan  = sc.nextLine();
+		    		switch(choise_Tryan) {
 		    		
 		    			case "0":
 		    			    sc.close();
@@ -161,11 +165,63 @@ public class App {
 	    	continue;
 	    		
 	    	
-	    	
-	    	
 	    	case "3":
+	    		while (true) {
+		    		System.out.println("Квадрат");
+		    		System.out.println("Выберите тип операции из предложенных ниже: ");
+		    		System.out.println("0. Выход из программы");
+		    		System.out.println("1. Периметр квадрата");
+		    		System.out.println("2. Площадь квадрата");
+		    		System.out.println("3. Диагональ квадрата");
+		    		System.out.println("4. Возврат в основное меню");
+		    		String choise_Qvad  = sc.nextLine();
+		    		switch(choise_Qvad) {
+		    		
+		    			case "0":
+		    			    sc.close();
+		    			    return;
+		    				
+			    		case "1":
+			    			double a = InputUtils.readPositiveDouble(sc , "Введите сторону А ");
+			    			Qvadrat Qvad = new Qvadrat(a);
+			    			double result =  Qvad.perimeter();
+			    			System.out.printf(Locale.US,"Периметр: %.2f%n",result);
+			    			System.out.println("\n");
+			    			continue;
+			    			
+			    		case "2":
+			    			double a1 = InputUtils.readPositiveDouble(sc , "Введите сторону А ");
+			    			Qvadrat Qvad1 = new Qvadrat(a1);
+			    			double result1 =  Qvad1.area();
+			    			System.out.printf(Locale.US,"Площадь: %.2f%n",result1);
+			    			System.out.println("\n");
+			    			continue;
+			    			
+			    		case "3":
+			    			double a2 = InputUtils.readPositiveDouble(sc , "Введите сторону А ");
+			    			Qvadrat Qvad2 = new Qvadrat(a2);
+			    			double result2 =  Qvad2.diagonal();
+			    			System.out.printf(Locale.US,"Диагональ: %.2f%n",result2);
+			    			continue;
+			    			
+			    		case "4":
+			    			break;
+			    		
+			    		default:
+			    			
+			        		System.out.println("Такой команды нету\n");
+			        		System.out.println("\n");
+			        		continue;
+		    		}
+		    	break;
+	    		}
+	    	continue;
 	    		
+	    	
 	    	case "4":
+	    		
+	    		
+	    		
 	    		
 	    	case "5":
 	    		
