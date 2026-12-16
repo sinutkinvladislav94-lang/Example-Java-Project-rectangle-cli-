@@ -1,8 +1,9 @@
 package ru.oivt.rectanglecli.ui;
-import java.util.Locale;
 import java.util.Scanner;
 import ru.oivt.rectanglecli.model.Qvadrat;
+import ru.oivt.rectanglecli.util.ConsoleUtils;
 import ru.oivt.rectanglecli.util.InputUtils;
+
 
 public class QvadratMenu {
 	
@@ -12,19 +13,24 @@ public class QvadratMenu {
 		double a;
 		
 		while (true) {
-    		System.out.println("*********Квадрат*********");
+			ConsoleUtils.printHeader("КВАДРАТ");
     		System.out.println("Выберите тип операции из предложенных ниже: ");
     		System.out.println("0. Возврат в основное меню");
     		System.out.println("1. Периметр квадрата");
     		System.out.println("2. Площадь квадрата");
     		System.out.println("3. Диагональ квадрата");
+    		System.out.println("4. Радиус описанной окружности");
+    		System.out.println("5. Длина описанной окружности");
+    		System.out.println("6. Радиус вписанной окружности");
+    		System.out.println("7. Длина вписанной окружности");
     		String choise_Qvad  = sc.nextLine();
     		
     		if (choise_Qvad.equals("0")) {
     			return;
     		}
     		
-    		else if (!(choise_Qvad.equals("1")) || choise_Qvad.equals("2") || choise_Qvad.equals("3")) {
+    		else if (!(choise_Qvad.equals("1") || choise_Qvad.equals("2") || choise_Qvad.equals("3") || choise_Qvad.equals("4") 
+    				|| choise_Qvad.equals("5") || choise_Qvad.equals("6") || choise_Qvad.equals("7")))  {
     			System.out.println("Такой команды нету");
     			continue;
     		}
@@ -34,12 +40,11 @@ public class QvadratMenu {
     		Qvad = new Qvadrat(a);
     		
     		} catch (NumberFormatException e) {
-    			System.out.println(e.getMessage());
-    			System.out.println("Цифры != строкам");
+    			ConsoleUtils.printError("Цифры != строкам");
     			continue;
     			
     		} catch (IllegalArgumentException e ) {
-    			System.out.println(e.getMessage());
+    			ConsoleUtils.printError(e.getMessage());
     			System.out.println("Правила построения квадрата:\n1. Сторона не может быть отрицательной или равной 0\n2. Все четыре стороны должны быть равны\n3. A > 0");
     			continue;
     		}
@@ -48,29 +53,41 @@ public class QvadratMenu {
     		
     				
 	    		case "1":
-	    			System.out.printf(Locale.US,"Периметр: %.2f%n",Qvad.perimeter());
-	    			System.out.println("\n");
+	    			ConsoleUtils.printResult("Периметр: ",Qvad.perimeter());
 	    			break;
 	    			
 	    		case "2":
-	    			System.out.printf(Locale.US,"Площадь: %.2f%n",Qvad.area());
-	    			System.out.println("\n");
+	    			ConsoleUtils.printResult("Площадь: ",Qvad.area());
 	    			break;
 	    			
 	    		case "3":
-	    			System.out.printf(Locale.US,"Диагональ: %.2f%n", Qvad.diagonal());
-	    			System.out.println("\n");
+	    			ConsoleUtils.printResult("Диагональ: ", Qvad.diagonal());
 	    			break;
 	    			
+	    		case "4":
+	    			ConsoleUtils.printResult("Радиус описанной окружности: ", Qvad.circumradius());
+	    			break;
 	    		
+	    		case "5":
+	    			ConsoleUtils.printResult("Длина описанной окружности: ", Qvad.dlina_circumradius());
+	    			break;
+	    			
+	    		case "6":
+	    			ConsoleUtils.printResult("Радиус вписанной окружности: ", Qvad.in_radius());
+	    			break;
+	    			
+	    		case "7":
+	    			ConsoleUtils.printResult("Длина вписанной окружности: ", Qvad.dlina_in_radius());
+	    			break;
+	    			
+	    			
 	    		default:
 	    			
 	        		System.out.println("Такой команды нету\n");
-	        		System.out.println("\n");
 	        		
 	        		
     		}
-    		
+    		ConsoleUtils.pause(sc);
 		}
 	}
 

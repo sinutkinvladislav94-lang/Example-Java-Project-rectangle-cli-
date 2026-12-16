@@ -9,7 +9,7 @@ public class Trapezoid {
 	
 	public Trapezoid(double a, double b, double c) {
 		if ((a <= 0 || b <=0 || c <= 0) || (a == b) || (c <= (Math.abs(b-a) / 2)) ) {
-			throw new IllegalArgumentException("Ошибка в построении фигуры");
+			throw new IllegalArgumentException("Такой равнобедренной трапеции не существует");
 		}
 		this.a= a;
 		this.b = b;
@@ -50,6 +50,18 @@ public class Trapezoid {
 	
 	public double diagonal() {
 		return Math.sqrt(a * b + c * c);
+	}
+	
+	public double circumradius() {
+		return  (c * diagonal() / (2 * height()) );
+	}
+	
+	public double dlina_circumradius() {
+		return 2 * Math.PI * circumradius();
+	}
+	
+	public double area_trapezoid_circumradius() {
+		return Math.PI * Math.pow(circumradius(),2);
 	}
 	
 }

@@ -7,11 +7,8 @@ public class Tryangle {
 	private double c;
 	
 	public Tryangle(double a, double b, double c ) {
-		if (a + b < c || a + c < b || c + b < a) {
-			throw new IllegalArgumentException("Такого треугольника не может существовать");
-		}
-		if (a <= 0 || b <= 0 || c <= 0) {
-			throw new IllegalArgumentException("Отрицательные стороны, гениально");
+		if (a + b < c || a + c < b || c + b < a || a <= 0 || b <= 0 || c <= 0) {
+			throw new IllegalArgumentException("Такой треугольник не существует ");
 		}
 		this.a = a;
 		this.b = b;
@@ -57,5 +54,25 @@ public class Tryangle {
 		double s = area();
 		return (2 * s) / c;
 	}
+	
+	public double circumradius() {
+		return (a*b*c)/ (4 * area());
+	}
+	
+	public double in_radius() {
+		return area() / (perimeter() / 2);
+	}
+	
+	public double dlina_circumradius() {
+		return 2 * Math.PI * circumradius();
+	}
+	
+	public double dlina_in_radius() {
+		return 2 * Math.PI * in_radius();
+	}
+	
+	
+	
+	
 	
 }

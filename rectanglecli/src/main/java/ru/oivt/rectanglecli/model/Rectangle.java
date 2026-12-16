@@ -10,8 +10,8 @@ public class Rectangle {
 	
 	public Rectangle(double a, double b) {
 		
-		if (a < 0 || b < 0 ) {
-			throw new IllegalArgumentException("Отрицательные стороны, гениально");
+		if (a <= 0 || b <= 0 ) {
+			throw new IllegalArgumentException("Такого прямоугольника не существует");
 		}
 		
 		this.a = a;
@@ -40,6 +40,18 @@ public class Rectangle {
 	public double diagonal() {
 		return Math.sqrt(a * a + b * b);
 	}
-		
+	
+	public double circumradius() {
+		return diagonal()/2;
+	}
+	
+	
+	public double dlina_circumradius() {
+		return Math.PI * diagonal();
+	}
+	
+	
+	
 
+	
 }
