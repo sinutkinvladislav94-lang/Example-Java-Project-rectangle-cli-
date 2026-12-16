@@ -10,9 +10,8 @@ public class RectangleMenu {
 	
 	public static void show(Scanner sc) {
 		
-		double a = InputUtils.readPositiveDouble(sc , "Введите сторону А ");
-		double b = InputUtils.readPositiveDouble(sc, "Введите сторону Б ");
-		Rectangle rect = new Rectangle(a,b);
+		Rectangle rect;
+		double a,b;
 		
 		while (true) {
 
@@ -23,6 +22,33 @@ public class RectangleMenu {
     		System.out.println("2. Площадь прямоугольника ");
     		System.out.println("3. Диагональ прямоугольника ");
     		String choise_Rect  = sc.nextLine();
+    		
+    		if (choise_Rect.equals("0")) {
+    			return;
+    		}
+    		
+    		
+    		else if(!(choise_Rect.equals("1") || choise_Rect.equals("2") || choise_Rect.equals("3"))) {
+    			System.out.println("Такой команды нету");
+    			continue;
+    		}
+    		
+    		
+    		try {
+    			a = InputUtils.readPositiveDouble(sc , "Введите сторону А ");
+    			b = InputUtils.readPositiveDouble(sc, "Введите сторону Б ");
+    			rect = new Rectangle(a,b);
+    		} catch(NumberFormatException e) {
+    			System.out.println(e.getMessage());
+    			System.out.println("Цифры != строкам");
+    			continue;
+    		} catch(IllegalArgumentException e ){
+    			System.out.println(e.getMessage());
+    			System.out.println("Правила построения прямоугольника:\n1. Стороны не могут быть отрицательными или равными 0\n2. A > 0, B > 0");
+    			continue;
+    		}
+    		
+    		
     		switch(choise_Rect) {
     		
     		
@@ -37,9 +63,6 @@ public class RectangleMenu {
 	    		case "3":
 	    			System.out.printf(Locale.US,"Диагональ прямоугольника: %.2f%n",rect.diagonal());
 	    			break;
-	    			
-	    		case "0":
-    			    return;
 	    		
 	    		default:
 	    			

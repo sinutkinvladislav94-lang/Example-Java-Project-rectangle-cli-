@@ -8,8 +8,8 @@ public class QvadratMenu {
 	
 	public static void show(Scanner sc) {
 		
-		double a = InputUtils.readPositiveDouble(sc , "Введите сторону А ");
-		Qvadrat Qvad = new Qvadrat(a);
+		Qvadrat Qvad;
+		double a;
 		
 		while (true) {
     		System.out.println("*********Квадрат*********");
@@ -19,10 +19,33 @@ public class QvadratMenu {
     		System.out.println("2. Площадь квадрата");
     		System.out.println("3. Диагональ квадрата");
     		String choise_Qvad  = sc.nextLine();
+    		
+    		if (choise_Qvad.equals("0")) {
+    			return;
+    		}
+    		
+    		else if (!(choise_Qvad.equals("1")) || choise_Qvad.equals("2") || choise_Qvad.equals("3")) {
+    			System.out.println("Такой команды нету");
+    			continue;
+    		}
+    		
+    		try {
+    		a = InputUtils.readPositiveDouble(sc , "Введите сторону А ");
+    		Qvad = new Qvadrat(a);
+    		
+    		} catch (NumberFormatException e) {
+    			System.out.println(e.getMessage());
+    			System.out.println("Цифры != строкам");
+    			continue;
+    			
+    		} catch (IllegalArgumentException e ) {
+    			System.out.println(e.getMessage());
+    			System.out.println("Правила построения квадрата:\n1. Сторона не может быть отрицательной или равной 0\n2. Все четыре стороны должны быть равны\n3. A > 0");
+    			continue;
+    		}
+    		
     		switch(choise_Qvad) {
     		
-    			case "0":
-    			    return;
     				
 	    		case "1":
 	    			System.out.printf(Locale.US,"Периметр: %.2f%n",Qvad.perimeter());

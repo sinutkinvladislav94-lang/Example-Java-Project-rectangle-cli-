@@ -1,6 +1,8 @@
 package ru.oivt.rectanglecli.ui;
 import java.util.Locale;
 import java.util.Scanner;
+
+import ru.oivt.rectanglecli.model.Trapezoid;
 import ru.oivt.rectanglecli.model.Tryangle;
 import ru.oivt.rectanglecli.util.InputUtils;
 
@@ -9,11 +11,8 @@ public class TryangleMenu {
 	
 	public static void show(Scanner sc) {
 		
-		double a = InputUtils.readPositiveDouble(sc , "Введите сторону А ");
-		double b = InputUtils.readPositiveDouble(sc, "Введите сторону Б ");
-		double c = InputUtils.readPositiveDouble(sc, "Введите сторону С ");
-		Tryangle tryangl = new Tryangle(a,b,c);
-		
+		Tryangle tryangl;
+		double a,b,c;
 		
 		while (true) {
     		System.out.println("*****Треугольник*******");
@@ -25,10 +24,38 @@ public class TryangleMenu {
     		System.out.println("4. Высота треугольника относительно стороны Б ");
     		System.out.println("5. Высота треугольника относительно стороны С ");
     		String choise_Tryan  = sc.nextLine();
+    		
+    		if (choise_Tryan.equals("0") ) {
+    			return;
+    		}
+    		else if (!(choise_Tryan.equals("1") ||choise_Tryan.equals("2") ||choise_Tryan.equals("3") || choise_Tryan.equals("4") || choise_Tryan.equals("5"))) {
+    			System.out.println("Такой команды нету");
+    			continue;
+    			
+    		}
+    			
+    		try {
+    			a = InputUtils.readPositiveDouble(sc , "Введите сторону А ");
+    			b = InputUtils.readPositiveDouble(sc, "Введите сторону Б ");
+    			c = InputUtils.readPositiveDouble(sc, "Введите сторону С ");
+    			tryangl = new Tryangle(a,b,c);
+    		
+    		} catch (NumberFormatException e) {
+    			System.out.println(e.getMessage());
+    			System.out.println("Цифры != строкам");
+    			continue;
+    		}
+    		
+    		catch(IllegalArgumentException e ){
+    			System.out.println(e.getMessage());
+    			System.out.println("Правила построения треугольника:\n1. Стороны не могут быть отрицательными или равными 0\n"
+    					+ "2. Сумма любых двух сторон должна быть строго больше третьей стороны\n3. A + B > C, A + C > B, B + C > A");
+    			continue;
+    		}
+    			
+    		
     		switch(choise_Tryan) {
     		
-    			case "0":
-    			    return;
     				
 	    		case "1":
 	    			System.out.printf(Locale.US,"Периметр: %.2f%n", tryangl.perimeter());

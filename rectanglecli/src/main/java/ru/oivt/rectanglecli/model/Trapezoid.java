@@ -9,13 +9,25 @@ public class Trapezoid {
 	
 	public Trapezoid(double a, double b, double c) {
 		if ((a <= 0 || b <=0 || c <= 0) || (a == b) || (c <= (Math.abs(b-a) / 2)) ) {
-			throw new IllegalArgumentException("Такой трапеции не существует");
+			throw new IllegalArgumentException("Ошибка в построении фигуры");
 		}
 		this.a= a;
 		this.b = b;
 		this.c = c;
 	}
-
+	
+	
+	public double getA(){
+		return a;
+	}
+	
+	public double getB() {
+		return b;
+	}
+	
+	public double getC() {
+		return c;
+	}
 	
 	
 	public double perimeter() {

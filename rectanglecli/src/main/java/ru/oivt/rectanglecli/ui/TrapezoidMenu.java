@@ -8,10 +8,9 @@ public class TrapezoidMenu {
 	
 	public static void show(Scanner sc) {
 		
-		double a = InputUtils.readPositiveDouble(sc , "Введите основание А ");
-		double b = InputUtils.readPositiveDouble(sc, "Введите основание Б ");
-		double c = InputUtils.readPositiveDouble(sc, "Введите сторону С ");
-		Trapezoid trapez = new Trapezoid(a,b,c);
+		
+		Trapezoid trapez;
+		double a, b ,c;
 		
 		while (true) {
     		System.out.println("*****Равнобедренная трапеция*******");
@@ -23,11 +22,40 @@ public class TrapezoidMenu {
     		System.out.println("4. Площадь трапеции");
     		System.out.println("5. Диагональ трапеции");
     		String choise_Trapez  = sc.nextLine();
+    		
+    		if  (choise_Trapez.equals("0") ) {
+    			return;
+    		}
+    		
+    		else if (!(choise_Trapez.equals("1") || choise_Trapez.equals("2") || choise_Trapez.equals("3") || choise_Trapez.equals("4") || choise_Trapez.equals("5"))) {
+    			System.out.println("Такой команды нету");
+    			continue;
+    			
+    		}
+    		
+    			
+    		try {
+	    		a = InputUtils.readPositiveDouble(sc , "Введите основание А ");
+	    		b = InputUtils.readPositiveDouble(sc, "Введите основание Б ");
+	    		c = InputUtils.readPositiveDouble(sc, "Введите сторону С ");
+    		
+	    		trapez = new Trapezoid(a,b,c);
+    		
+    		} catch (NumberFormatException e) {
+    			System.out.println(e.getMessage());
+    			System.out.println("Цифры != строкам");
+    			continue;
+    		}
+    		
+    		catch(IllegalArgumentException e ){
+    			System.out.println(e.getMessage());
+    			System.out.println("Правило создание фигуры:\n1.Основания и стороны не могут быть отрицательными или  равны 0\n2.Основание А и Б не должны быть равны друг другу\n3.Боковая сторона должна быть больше C > (|B - A| / 2)");
+    			
+    		continue;}
+    		
+    		
     		switch(choise_Trapez) {
     		
-    			case "0":
-
-    			    return;
     				
 	    		case "1":
 	    			System.out.printf(Locale.US,"Периметр трапеции: %.2f%n", trapez.perimeter());
