@@ -30,7 +30,11 @@ public class RectangleTest {
 	}
 
 	public RectangleTest() {
+	
 		
+		
+		
+	
 	}
 
 }

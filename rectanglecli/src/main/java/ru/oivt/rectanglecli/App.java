@@ -1,5 +1,4 @@
 package ru.oivt.rectanglecli;
-
 import ru.oivt.rectanglecli.ui.MainMenu;
 import java.util.Scanner;
 
