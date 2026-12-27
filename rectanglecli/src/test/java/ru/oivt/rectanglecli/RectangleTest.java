@@ -7,7 +7,7 @@ public class RectangleTest {
 	
 	@Test
 	public void testArea() {
-		Rectangle rect = new Rectangle(3,4);
+		Rectangle rect = new Rectangle(-5,4);
 		assertEquals(12.0,rect.area(),"Площадь должна быть 12");
 	}
 	

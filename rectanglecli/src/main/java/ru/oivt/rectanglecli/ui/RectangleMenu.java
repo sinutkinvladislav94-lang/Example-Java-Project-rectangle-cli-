@@ -58,7 +58,8 @@ public class RectangleMenu {
 	    			break;
 	    			
 	    		case "2":
-	    			ConsoleUtils.printResult("Площадь прямоугольника: ", rect.area());
+	    			System.out.println("Площадь прямоугольника: " + rect.area());
+	    			ConsoleUtils.printResult("округленная площадь прямоугольника: ", rect.area());
 	    			break;
 	    			
 	    		case "3":
