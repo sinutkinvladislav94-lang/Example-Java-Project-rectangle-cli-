@@ -11,6 +11,7 @@ public class ConsoleUtils {
 	
 	public static void printResult(String message, double result) {
 		System.out.printf(Locale.US, "%s: %.2f%n", message, result);
+		
 	}
 	
 	public static void printError(String message) {
